@@ -38,9 +38,3 @@ docker-compose up --build
 3. **Asynchronous Document Ingestion Pipeline:** Uploaded files are saved and processed via background tasks (`app/worker.py`) that parse PDFs/Markdown, split text into overlapping semantic chunks, generate normalized vector embeddings, and index them.
 4. **Citation-Grounded RAG with Hallucination Guardrail:** Retrieves top-K chunks via hybrid cosine similarity + lexical overlap. Answers attach exact `[Source: Title, Chunk #X]` citations. If confidence drops below `0.22`, the system refuses to guess and automatically creates a prioritized support ticket with AI sentiment & urgency classification.
 5. **Real-Time WebSocket Agent Hub:** Escalated tickets broadcast immediately over tenant-scoped WebSockets (`/ws/tenants/{tenant_id}/agents`) to online agents.
-
----
-
-## Resume Bullet Points You Can Use
-- *Engineered a multi-tenant AI helpdesk & RAG knowledge-base platform using FastAPI, PostgreSQL (`pgvector`), and WebSockets, enforcing JWT tenant isolation and RBAC across Admin, Agent, and Customer roles.*
-- *Built an asynchronous PDF/Markdown ingestion pipeline and citation-grounded hybrid vector search engine with confidence-threshold ticket escalation, achieving sub-50ms retrieval latency.*
