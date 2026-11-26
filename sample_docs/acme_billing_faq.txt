@@ -1,0 +1,5 @@
+Acme Cloud Billing & Invoice FAQ
+
+Invoices are generated on the 1st of every month in USD or INR depending on your billing entity. GST-compliant tax invoices are automatically emailed to the Organization Admin and can be downloaded from Billing > Invoice History.
+
+Failed credit card payments are retried 3 times over 7 days before workspace compute resources are paused.
