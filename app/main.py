@@ -441,3 +441,34 @@ app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
 @app.get("/")
 def serve_spa():
     return FileResponse(str(FRONTEND_DIR / "index.html"))
+from fastapi.responses import HTMLResponse
+
+@app.get("/privacy", response_class=HTMLResponse, include_in_schema=False)
+def privacy_policy():
+    return """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Privacy Policy - NexusAI</title>
+    </head>
+    <body style="font-family: sans-serif; max-width: 720px; margin: 40px auto; line-height: 1.6; padding: 0 16px;">
+        <h1>Privacy Policy — NexusAI</h1>
+        <p><strong>Effective Date:</strong> 2026</p>
+        <p>NexusAI operates the NexusAI Multi-Tenant AI Helpdesk & Knowledge-Base mobile and web application.</p>
+        <h2>1. Information We Collect</h2>
+        <ul>
+            <li><strong>Account Information:</strong> Full name, email address, role, and organization identifier used for workspace login.</li>
+            <li><strong>Helpdesk & Knowledge-Base Data:</strong> Documents uploaded by Tenant Admins (.pdf, .md, .txt) and customer support queries/tickets.</li>
+        </ul>
+        <h2>2. How We Use Information</h2>
+        <p>Data is strictly isolated per tenant organization and used solely to deliver citation-grounded AI support answers, SLA ticket triage, and helpdesk analytics.</p>
+        <h2>3. Security & Encryption</h2>
+        <p>All traffic between the mobile app and our cloud servers is encrypted in transit using HTTPS and WSS (TLS). Passwords are cryptographically hashed.</p>
+        <h2>4. Data Deletion & Contact</h2>
+        <p>Users or Tenant Admins may request account or data deletion at any time by contacting: <strong>rupali143chaudhari@gmail.com</strong></p>
+    </body>
+    </html>
+    """
+    
